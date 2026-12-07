@@ -42,38 +42,35 @@ export function Ring({
   );
 }
 
-/** The Kaizen mark: open red ring + rising staircase. */
+/** The Kaizen mark ("Plate"): a red outer ring with the Kaizen gap at the top, a white inner ring and hub, like a weight plate. */
 export function KaizenMark({ size = 120, draw = true, delay = 0 }: { size?: number; draw?: boolean; delay?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 1024 1024" aria-hidden>
-      <circle cx="512" cy="512" r="300" fill="none" stroke="#1E1E21" strokeWidth="92" />
       <motion.path
-        d="M 512 212 A 300 300 0 1 1 212 512"
+        d="M662.0,252.2 A300,300 0 1 1 409.4,230.1"
         fill="none"
         stroke="#FF2D3D"
-        strokeWidth="92"
+        strokeWidth="84"
         strokeLinecap="round"
         initial={{ pathLength: draw ? 0 : 1 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 1.3, delay, ease: EASE }}
       />
       {[
-        [372, 564],
-        [444, 476],
-        [516, 388],
-      ].map(([x, y], i) => (
-        <motion.rect
-          key={i}
-          x={x}
-          y={y}
-          width={652 - x}
-          height={652 - y}
-          rx="8"
-          fill="#F5F5F7"
-          initial={{ scaleY: draw ? 0 : 1 }}
-          animate={{ scaleY: 1 }}
-          style={{ originY: 1, transformBox: 'fill-box' }}
-          transition={{ duration: 0.6, delay: delay + 0.5 + i * 0.12, ease: EASE }}
+        { r: 186, w: 30 },
+        { r: 70, w: 34 },
+      ].map((c, i) => (
+        <motion.circle
+          key={c.r}
+          cx="512"
+          cy="512"
+          r={c.r}
+          fill="none"
+          stroke="#F5F5F7"
+          strokeWidth={c.w}
+          initial={{ scale: draw ? 0 : 1, opacity: draw ? 0 : 1 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.7, delay: delay + 0.45 + i * 0.15, ease: EASE }}
         />
       ))}
     </svg>
