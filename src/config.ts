@@ -5,4 +5,4 @@
  */
 export const APK_URL: string | null = null;
 export const APP_VERSION = '1.0.0';
-export const GITHUB_URL = 'https://github.com/mathan0946/Kaizen-';
+export const GITHUB_URL = 'https://github.com/mathan0946/Kaizenn';

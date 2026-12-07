@@ -4,10 +4,13 @@ The landing page for the Kaizen app: React + Vite, with [Motion](https://motion.
 [Lenis](https://lenis.darkroom.engineering) for smooth scrolling and three.js for the 3D muscle map
 (the same anatomy model the app uses).
 
+**Live:** https://kaizenn-ebon.vercel.app/
+
 ## Run
 
 ```bash
-cd website
+git clone https://github.com/mathan0946/Kaizenn.git
+cd Kaizenn
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # static site in dist/
